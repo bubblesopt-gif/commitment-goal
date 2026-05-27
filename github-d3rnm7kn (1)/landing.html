@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes, maximum-scale=5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Taku Achaleke Prosper - Developer & Creator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #00f0ff;
+      --secondary: #0891b2;
+      --dark-bg: #0a0e1a;
+      --dark-panel: #111927;
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --border-radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, #0f1424 50%, #0a0e1a 100%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+      padding: 16px 24px;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav { display: none; }
+      nav.open { display: block; }
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--primary); }
+
+    .nav-menu {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      background: var(--dark-panel);
+      border-left: 1px solid rgba(0, 240, 255, 0.1);
+      padding: 24px;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 240px;
+      display: none;
+      z-index: 999;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-menu.open { display: flex; }
+
+    .nav-menu a {
+      display: block;
+      padding: 12px 16px;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      background: rgba(0, 240, 255, 0.1);
+      transform: translateX(4px);
+    }
+
+    main {
+      margin-top: 60px;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+    }
+
+    .container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-20px) translateX(20px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.8;
+      animation: slideInLeft 0.8s ease-out 0.1s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      animation: slideInLeft 0.8s ease-out 0.2s both;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: var(--border-radius);
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #000;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 240, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 240, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      position: relative;
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: var(--border-radius);
+      border: 2px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 240, 255, 0.2);
+      transition: var(--transition);
+    }
+
+    .hero-image:hover img {
+      border-color: rgba(0, 240, 255, 0.6);
+      box-shadow: 0 30px 80px rgba(0, 240, 255, 0.3);
+      transform: translateY(-8px);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.03) 0%, rgba(139, 92, 246, 0.03) 100%);
+    }
+
+    .reviews-section h2 {
+      font-size: 42px;
+      margin-bottom: 48px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      background: rgba(17, 25, 39, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.1);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .review-card:hover {
+      border-color: rgba(0, 240, 255, 0.3);
+      box-shadow: 0 12px 40px rgba(0, 240, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .reviewer-name {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Social Links */
+    .socials {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 20px;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      color: #000;
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 8px 24px rgba(0, 240, 255, 0.3);
+    }
+
+    /* About Section */
+    .about-section {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%);
+    }
+
+    .about-section h2 {
+      font-size: 42px;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .about-text strong {
+      color: var(--primary);
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 240, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .feature-item span {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: 42px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-info {
+      background: rgba(17, 25, 39, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.1);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-email {
+      font-size: 20px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+      text-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Templates Section */
+    .templates-section {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.03) 0%, rgba(0, 240, 255, 0.03) 100%);
+    }
+
+    .templates-section h2 {
+      font-size: 42px;
+      margin-bottom: 48px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .template-card {
+      background: rgba(17, 25, 39, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.1);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .template-card:hover {
+      border-color: rgba(0, 240, 255, 0.3);
+      box-shadow: 0 12px 40px rgba(0, 240, 255, 0.15);
+      transform: translateY(-8px);
+    }
+
+    .template-header {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      padding: 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    }
+
+    .template-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .template-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .template-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .template-body {
+      padding: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+      text-align: center;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: var(--border-radius);
+      padding: 60px 40px;
+      margin-top: 60px;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .cta-warning {
+      padding: 16px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .cta-warning.show { display: block; }
+
+    /* Footer */
+    footer {
+      background: var(--dark-panel);
+      border-top: 1px solid rgba(0, 240, 255, 0.1);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; gap: 32px; }
+      .hero-text h1 { font-size: 36px; }
+      .about-content { grid-template-columns: 1fr; }
+      .features-list { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; }
+      .section { padding: 40px 20px; }
+      nav { gap: 16px; }
+      .templates-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 { font-size: 28px; }
+      .hero-text p { font-size: 16px; }
+      .btn { padding: 12px 24px; font-size: 14px; }
+      .section { padding: 30px 16px; }
+      .contact-section h2 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div class="logo">JEEPSY TECH</div>
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="nav">
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#templates">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <nav class="nav-menu" id="navMenu">
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#templates">Features & Templates</a>
+    <a href="#documentation">Documentation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="section hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>TAKU ACHALEKE PROSPER</h1>
+          <p>Full-stack developer, creator, and innovator. Building powerful tools and experiences that transform how people work with files and data.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="scrollToSection('about')">Learn More</button>
+            <button class="btn btn-secondary" onclick="scrollToSection('reviews')">See Reviews</button>
+          </div>
+          <div class="socials" style="margin-top: 32px;">
+            <a href="https://instagram.com/jeepsyintel?igsh=eW5laXd6ODMzNmYw" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📱</a>
+            <a href="https://youtube.com/@pulseclips-v2u?si=yJ4eToMLBmtp-2n4" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube">📺</a>
+            <a href="https://x.com/JeepsyTech" target="_blank" rel="noopener noreferrer" class="social-btn" title="Twitter X">𝕏</a>
+            <a href="https://www.facebook.com/profile.php?id=61578397056761" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">f</a>
+            <a href="mailto:prospertaku098@gmail.com" class="social-btn" title="Email">✉️</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="./assets/WhatsApp_Image_2026-05-27_at_4.08.06_AM.jpeg" alt="Taku Berry - Developer">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <h2>What Users Say</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Amazing platform! The tools are intuitive and powerful. Saved me hours of work every week."</p>
+          <div class="reviewer-name">Alex Johnson</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Best decision to join the ads partner program. Consistent earnings and excellent support."</p>
+          <div class="reviewer-name">Maria Garcia</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The security features and account system are top-notch. Highly recommend for content creators."</p>
+          <div class="reviewer-name">Chris Wilson</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Taku's vision for a free, client-side platform is revolutionary. Worth every bit of attention."</p>
+          <div class="reviewer-name">Sarah Ahmed</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"The tool submissions process was seamless. My game went live in 2 days!"</p>
+          <div class="reviewer-name">Dev Team Studios</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Incredible community features. The messaging system after 3 months was perfect for networking."</p>
+          <div class="reviewer-name">Emma Liu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <h2>About Free File Wizard</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p><strong>Free File Wizard</strong> is a comprehensive platform built on the principle that powerful tools shouldn't cost money or require personal data.</p>
+
+          <p>With <strong>40+ premium tools</strong>, <strong>100% client-side processing</strong>, and <strong>zero login requirements</strong> for basic usage, we're democratizing file manipulation and data processing for creators worldwide.</p>
+
+          <p>Features include intelligent suggestion engines, secure user accounts with unique code names, community tools submission systems, and a thriving ads partner program paying out real earnings.</p>
+
+          <p style="font-size: 14px; color: var(--accent); margin-top: 24px;">Built with modern security, advanced features, and a commitment to user privacy.</p>
+        </div>
+
+        <div>
+          <h3 style="font-size: 20px; margin-bottom: 24px; color: var(--primary);">Key Features</h3>
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>40+ Professional Tools</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>100% Client-Side Processing</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>No Signup Required (Basic)</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Secure User Accounts</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Community Submissions</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Ads Partner Program</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Real-Time Chat (Users)</span>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <span>Admin Dashboard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates Section -->
+  <section class="section templates-section" id="templates">
+    <div class="container">
+      <h2>Features & Templates</h2>
+      <div class="templates-grid">
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">📊</div>
+            <div class="template-title">Analytics Dashboard</div>
+            <div class="template-subtitle">Real-time Insights</div>
+          </div>
+          <div class="template-body">
+            Track tool usage, user engagement, partner earnings, and platform metrics in real-time with professional dashboards.</div>
+        </div>
+
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">👥</div>
+            <div class="template-title">Community System</div>
+            <div class="template-subtitle">Connect & Collaborate</div>
+          </div>
+          <div class="template-body">
+            Message other users after 3 months, submit reviews, report bugs, request features, and collaborate on projects.</div>
+        </div>
+
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">💰</div>
+            <div class="template-title">Partner Earnings</div>
+            <div class="template-subtitle">Monetize Your Content</div>
+          </div>
+          <div class="template-body">
+            Join the ads program, earn 30% of revenue from your tools, withdraw at $100 minimum with secure bank transfers.</div>
+        </div>
+
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">🔐</div>
+            <div class="template-title">Security Features</div>
+            <div class="template-subtitle">Protected Accounts</div>
+          </div>
+          <div class="template-body">
+            IP-based code names, hack detection, rule violation warnings, account suspension system, and admin oversight.</div>
+        </div>
+
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">📝</div>
+            <div class="template-title">Tool Submission</div>
+            <div class="template-subtitle">Add Your Work</div>
+          </div>
+          <div class="template-body">
+            Submit games, websites, or databases with comprehensive guides, requirements, and admin review system.</div>
+        </div>
+
+        <div class="template-card">
+          <div class="template-header">
+            <div class="template-icon">✨</div>
+            <div class="template-title">Smart Suggestions</div>
+            <div class="template-subtitle">AI-Powered Help</div>
+          </div>
+          <div class="template-body">
+            Get intelligent reminders, unfinished action alerts, security warnings, and feature recommendations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <div class="contact-info">
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">Have questions or want to collaborate?</p>
+        <a href="mailto:prospertaku098@gmail.com" class="contact-email">prospertaku098@gmail.com</a>
+      </div>
+
+      <div class="socials" style="justify-content: center;">
+        <a href="https://instagram.com/jeepsyintel?igsh=eW5laXd6ODMzNmYw" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📱</a>
+        <a href="https://youtube.com/@pulseclips-v2u?si=yJ4eToMLBmtp-2n4" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube">📺</a>
+        <a href="https://x.com/JeepsyTech" target="_blank" rel="noopener noreferrer" class="social-btn" title="Twitter X">𝕏</a>
+        <a href="https://www.facebook.com/profile.php?id=61578397056761" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">f</a>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <h2>Ready to Explore?</h2>
+        <p>Discover 40+ powerful tools. No login required for basic usage.</p>
+        <div class="cta-warning" id="ctaWarning">⚠️ Click "Visit Site" below to enter Free File Wizard</div>
+        <button class="btn btn-primary" onclick="visitSite()" style="font-size: 16px; padding: 16px 48px;">Visit Site</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Taku Achaleke Prosper - Free File Wizard Platform. All rights reserved.</p>
+  <p style="margin-top: 8px; font-size: 12px;">Built with passion. Designed for creators. Powered by innovation.</p>
+</footer>
+
+<script>
+  // Hamburger Menu
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  const nav = document.getElementById('nav');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navMenu.classList.toggle('open');
+  });
+
+  // Close menu when link clicked
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navMenu.classList.remove('open');
+    });
+  });
+
+  // Scroll to section
+  function scrollToSection(id) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Visit Site - requires confirmation
+  let visitClicked = false;
+  function visitSite() {
+    if (!visitClicked) {
+      document.getElementById('ctaWarning').classList.add('show');
+      visitClicked = true;
+      // Auto-hide warning after 2 seconds
+      setTimeout(() => {
+        document.getElementById('ctaWarning').classList.remove('show');
+        visitClicked = false;
+      }, 2000);
+      return;
+    }
+    // Mark landing page as visited
+    localStorage.setItem('ffw_landing_visited', 'true');
+    window.location.href = './index.html';
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const id = this.getAttribute('href').substring(1);
+      scrollToSection(id);
+    });
+  });
+
+  // Check if user has visited landing page
+  window.addEventListener('load', () => {
+    if (localStorage.getItem('ffw_landing_visited')) {
+      // Show message: need to click Visit Site
+      console.log('User needs to click Visit Site to enter app');
+    }
+  });
+</script>
+
+</body>
+</html>

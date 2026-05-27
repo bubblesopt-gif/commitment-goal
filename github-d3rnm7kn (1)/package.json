@@ -1,0 +1,14 @@
+{
+  "name": "free-file-wizard",
+  "version": "1.0.0",
+  "description": "Free File Wizard - 50+ free online tools",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "echo 'Static site - no build step required'"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
